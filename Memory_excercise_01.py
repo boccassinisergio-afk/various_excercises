@@ -7,9 +7,9 @@ FILENAME = 'data.csv'
 JSON_NAME = 'data.json'
 FILEHEADER = ['Nome', 'Numero', 'Data']
 dict_to_export = [] # è una lista per comodità di esportazione in json qualora avessimo piu righe nel csv
-NAME_PATTERN = re.compile(r"\b\w+[^\.+-,@#]\s+\w+\b")
+NAME_PATTERN = re.compile(r"[A-Za-z'éè]+[A-Za-z'éè]+(?:\s+[A-Za-z'éè]+)+")
 DATA_PATTERN = re.compile(r"(0[1-9]|[12]\d|3[01])/(0[1-9]|1[0-2])/\d{4}")
-NUMBER_PATTERN = re.compile(r"(\d{1,3}\.\d{1,3})(?:,\d+)?")
+NUMBER_PATTERN = re.compile(r"(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?")
 
 def file_validator(filename):
     try:
